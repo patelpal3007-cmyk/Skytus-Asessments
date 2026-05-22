@@ -1,0 +1,22 @@
+import React from "react";
+
+function About() {
+  return (
+    <div className="about-page">
+
+      <h1>About Us</h1>
+
+      <p>
+        This project is created using ReactJS.
+      </p>
+
+      <p>
+        It uses Functional Components, useState, props,
+        routing, and responsive design.
+      </p>
+
+    </div>
+  );
+}
+
+export default About;

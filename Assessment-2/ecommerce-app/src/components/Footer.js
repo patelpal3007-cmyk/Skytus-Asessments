@@ -3,7 +3,7 @@ import React from "react";
 function Footer() {
   return (
     <footer className="footer">
-      <p>© 2026 ShopEasy. All Rights Reserved.</p>
+      <p>© 2026 ShopEase | All Rights Reserved</p>
     </footer>
   );
 }
