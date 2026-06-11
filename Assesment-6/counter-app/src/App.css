@@ -1,0 +1,185 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: #e9e7ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.todo-card {
+  width: 850px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 42px;
+  box-shadow: 0 20px 50px rgba(91, 77, 219, 0.18);
+}
+
+.todo-card h1 {
+  text-align: center;
+  font-size: 42px;
+  color: #20194d;
+  margin-bottom: 35px;
+}
+
+.input-area {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 18px 22px;
+  font-size: 20px;
+  border: 1.5px solid #dddaf0;
+  border-radius: 10px;
+  outline: none;
+  color: #20194d;
+}
+
+.input-area input:focus,
+.task-edit-input:focus {
+  border-color: #5b4ddb;
+}
+
+.input-area button {
+  width: 150px;
+  border: none;
+  border-radius: 10px;
+  background: #5b4ddb;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #eeecfa;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(91, 77, 219, 0.08);
+}
+
+.check {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #5b4ddb;
+  background: transparent;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.check.active {
+  background: #5b4ddb;
+}
+
+.todo-text {
+  font-size: 20px;
+  color: #100b35;
+}
+
+.todo-text.done {
+  color: #767085;
+  text-decoration: line-through;
+}
+
+.task-edit-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 19px;
+  border: 1.5px solid #dddaf0;
+  border-radius: 9px;
+  outline: none;
+  color: #100b35;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-btn,
+.cancel-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: #5b4ddb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: transparent;
+  color: #5b4ddb;
+  border: 1.5px solid #5b4ddb;
+}
+
+.bin-btn {
+  border: none;
+  background: transparent;
+  color: #5b4ddb;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.summary {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 20px;
+  color: #767085;
+}
+
+.summary b {
+  color: #5b4ddb;
+}
+
+.summary span {
+  margin: 0 20px;
+  color: #767085;
+}
+
+@media (max-width: 768px) {
+  .todo-card {
+    width: 100%;
+    padding: 25px;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+
+  .input-area button {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .todo-item {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .actions {
+    grid-column: 2 / 3;
+  }
+}

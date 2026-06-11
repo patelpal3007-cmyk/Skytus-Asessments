@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a2342;
+  font-family: Arial, sans-serif;
+}
+
+.weather-card {
+  width: 650px;
+  height: 420px;
+  padding: 25px;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(135deg, #042b80, #00b4ff);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.top h3 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.top p {
+  font-size: 14px;
+  margin: 7px 0;
+  opacity: 0.9;
+}
+
+.top h1 {
+  font-size: 42px;
+  font-weight: 300;
+}
+
+.main-weather {
+  height: 200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sun {
+  position: absolute;
+  top: 20px;
+  left: 250px;
+  font-size: 95px;
+  filter: drop-shadow(0 0 25px yellow);
+}
+
+.cloud {
+  position: absolute;
+  top: 80px;
+  left: 210px;
+  font-size: 145px;
+  filter: drop-shadow(0 15px 20px rgba(255, 255, 255, 0.4));
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-box {
+  height: 90px;
+  text-align: center;
+  padding: 10px 5px;
+  background: rgba(0, 50, 120, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.day-box .icon {
+  font-size: 25px;
+}
+
+.day-box p {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.day-box span {
+  font-size: 12px;
+  opacity: 0.9;
+}

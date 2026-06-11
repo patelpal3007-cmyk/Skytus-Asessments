@@ -1,0 +1,157 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #0f172a;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 30px;
+  background: linear-gradient(to bottom right, #0f172a, #1e293b);
+}
+
+/* HEADER */
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 42px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #cbd5e1;
+  font-size: 18px;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+  background: #1e3a8a;
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transition: 0.4s;
+  border: 2px solid transparent;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  border: 2px solid #60a5fa;
+  background: #2563eb;
+}
+
+/* PRODUCT IMAGE */
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  margin-bottom: 18px;
+}
+
+/* TITLE */
+
+.product-card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  min-height: 55px;
+}
+
+/* CATEGORY */
+
+.category {
+  color: #bfdbfe;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+/* PRICE */
+
+.price {
+  font-size: 28px;
+  font-weight: bold;
+  color: #facc15;
+  margin-bottom: 12px;
+}
+
+/* DESCRIPTION */
+
+.description {
+  font-size: 14px;
+  color: #e2e8f0;
+  line-height: 1.5;
+  min-height: 70px;
+}
+
+/* BUTTON */
+
+button {
+  margin-top: 18px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #1e3a8a;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #dbeafe;
+  transform: scale(1.05);
+}
+
+/* LOADING */
+
+.loading {
+  text-align: center;
+  color: white;
+  margin-top: 50px;
+}
+
+/* ERROR */
+
+.error {
+  text-align: center;
+  color: #ff6b6b;
+  margin-top: 50px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 30px;
+  }
+
+  .product-card {
+    padding: 18px;
+  }
+}
