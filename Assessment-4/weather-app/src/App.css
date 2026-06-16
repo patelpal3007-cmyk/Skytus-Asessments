@@ -2,6 +2,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0372e2, #011215);
 }
 
 .app {
@@ -9,90 +14,188 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0a2342;
-  font-family: Arial, sans-serif;
+  padding: 30px;
 }
 
-.weather-card {
-  width: 650px;
-  height: 420px;
-  padding: 25px;
-  border-radius: 10px;
+.overlay {
+  width: 100%;
+  max-width: 900px;
+  color: rgb(9, 0, 0);
+  text-align: center;
+}
+
+.overlay h1 {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.overlay > p {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.main-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(15px);
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 15px;
+  border-radius: 22px;
+  margin-bottom: 30px;
+}
+
+.search-box span {
+  font-size: 26px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 19px;
+  padding: 12px;
+}
+
+.search-box button {
+  border: none;
+  background: #055bb1;
   color: white;
-  background: linear-gradient(135deg, #042b80, #00b4ff);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-  overflow: hidden;
+  padding: 16px 28px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.weather-box {
+  background: rgba(0, 40, 90, 0.65);
+  border-radius: 28px;
+  padding: 30px;
+  text-align: left;
 }
 
 .top {
   display: flex;
   justify-content: space-between;
-}
-
-.top h3 {
-  font-size: 20px;
-  margin-bottom: 18px;
-}
-
-.top p {
-  font-size: 14px;
-  margin: 7px 0;
-  opacity: 0.9;
-}
-
-.top h1 {
-  font-size: 42px;
-  font-weight: 300;
-}
-
-.main-weather {
-  height: 200px;
-  position: relative;
-  display: flex;
-  justify-content: center;
   align-items: center;
 }
 
-.sun {
-  position: absolute;
-  top: 20px;
-  left: 250px;
-  font-size: 95px;
-  filter: drop-shadow(0 0 25px yellow);
+.top h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
 }
 
-.cloud {
-  position: absolute;
-  top: 80px;
-  left: 210px;
-  font-size: 145px;
-  filter: drop-shadow(0 15px 20px rgba(255, 255, 255, 0.4));
+.top p {
+  font-size: 20px;
+  margin-bottom: 15px;
 }
 
-.forecast {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
+.top h3 {
+  font-size: 65px;
+  margin-bottom: 5px;
 }
 
-.day-box {
-  height: 90px;
-  text-align: center;
-  padding: 10px 5px;
-  background: rgba(0, 50, 120, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.day-box .icon {
+.top h4 {
   font-size: 25px;
 }
 
-.day-box p {
-  font-size: 12px;
-  margin-top: 6px;
+.big-icon {
+  font-size: 130px;
 }
 
-.day-box span {
-  font-size: 12px;
-  opacity: 0.9;
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+}
+
+.info-card span {
+  font-size: 35px;
+}
+
+.info-card h4 {
+  margin: 10px 0 5px;
+  font-size: 20px;
+}
+
+.info-card p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.bottom {
+  margin-top: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.message {
+  margin-top: 18px;
+  background: rgba(0, 180, 120, 0.45);
+  padding: 18px;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.loading {
+  margin-top: 20px;
+  color: white;
+}
+
+.error {
+  margin-top: 20px;
+  background: #ffe4e6;
+  color: #dc2626;
+  padding: 15px;
+  border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+  .top {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overlay h1 {
+    font-size: 35px;
+  }
 }
