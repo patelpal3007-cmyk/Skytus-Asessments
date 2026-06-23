@@ -1,76 +1,67 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import UserCard from "./components/UserCard";
 import "./App.css";
 
 function App() {
-  const [users, setUsers] = useState([]);
-  const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [users, setUsers] = useState([
+    {
+      id: 1,
+      name: "pal patel",
+      email: "pall@gmail.com",
+      role: "Frontend Developer",
+      active: true,
+    },
+    {
+      id: 2,
+      name: "Priya Patel",
+      email: "priya@gmail.com",
+      role: "UI Designer",
+      active: false,
+    },
+    {
+      id: 3,
+      name: "priyashi patel",
+      email: "priyanshi@gmail.com",
+      role: "Backend Developer",
+      active: true,
+    },
+  ]);
 
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+  const toggleStatus = (id) => {
+    const updatedUsers = users.map((user) =>
+      user.id === id ? { ...user, active: !user.active } : user
+    );
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch users");
-        }
+    setUsers(updatedUsers);
+  };
 
-        const data = await response.json();
-        setUsers(data);
-      } catch (err) {
-        setError("Something went wrong. Please try again.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUsers();
-  }, []);
-
-  const filteredUsers = users.filter((user) =>
-    user.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const clearUsers = () => {
+    setUsers([]);
+  };
 
   return (
     <div className="app">
-      <div className="container">
-        <h1>User List</h1>
-        <p className="subtitle">Search and view users in a clean card layout</p>
+      <div className="user-box">
+        <h1>User List App</h1>
+        <p className="subtitle">Manage active and inactive users</p>
 
-        <input
-          type="text"
-          placeholder="Search user by name..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="search-box"
-        />
+        <button className="clear-btn" onClick={clearUsers}>
+          Clear All Users
+        </button>
 
-        {loading && <p className="message">Loading users...</p>}
-
-        {error && <p className="error">{error}</p>}
-
-        {!loading && !error && (
-          <div className="user-grid">
-            {filteredUsers.length > 0 ? (
-              filteredUsers.map((user) => (
-                <div className="user-card" key={user.id}>
-                  <div className="avatar">
-                    {user.name.charAt(0)}
-                  </div>
-
-                  <h2>{user.name}</h2>
-                  <p><strong>Email:</strong> {user.email}</p>
-                  <p><strong>Phone:</strong> {user.phone}</p>
-                  <p><strong>City:</strong> {user.address.city}</p>
-                  <p><strong>Company:</strong> {user.company.name}</p>
-                </div>
-              ))
-            ) : (
-              <p className="message">No users found.</p>
-            )}
-          </div>
-        )}
+        <div className="user-list">
+          {users.length === 0 ? (
+            <h2 className="no-users">No users available</h2>
+          ) : (
+            users.map((user) => (
+              <UserCard
+                key={user.id}
+                user={user}
+                toggleStatus={toggleStatus}
+              />
+            ))
+          )}
+        </div>
       </div>
     </div>
   );

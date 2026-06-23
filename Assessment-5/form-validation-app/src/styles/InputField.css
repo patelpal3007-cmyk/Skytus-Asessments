@@ -1,0 +1,38 @@
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+}
+
+.input-group input:focus {
+  border-color: #667eea;
+}
+
+.input-error {
+  border-color: red !important;
+}
+
+.input-success {
+  border-color: green !important;
+}
+
+.input-group small {
+  display: block;
+  margin-top: 5px;
+  color: red;
+  font-size: 12px;
+}

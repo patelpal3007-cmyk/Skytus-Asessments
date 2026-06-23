@@ -1,12 +1,13 @@
-import React from "react";
+import React from 'react';
 
-const Card = React.memo(({ title, value, color }) => {
+const Card = ({ title, value, description }) => {
   return (
-    <div className={`p-6 rounded-2xl shadow text-white ${color}`}>
-      <h3 className="text-lg">{title}</h3>
-      <p className="text-3xl font-bold mt-3">{value}</p>
+    <div className="card">
+      <h3>{title}</h3>
+      <p className="card-value">{value}</p>
+      {description && <p className="card-description">{description}</p>}
     </div>
   );
-});
+};
 
 export default Card;

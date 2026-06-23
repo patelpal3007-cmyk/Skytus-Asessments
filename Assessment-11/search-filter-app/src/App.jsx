@@ -1,77 +1,59 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
-import Sidebar from "./components/Sidebar";
+
+import productsData from "./data/products";
+import SearchFilter from "./components/SearchFilter";
 import ProductList from "./components/ProductList";
-import productsData from "./data/products.js";
 
 function App() {
+  const [products] = useState(productsData);
+  const [filteredProducts, setFilteredProducts] = useState(productsData);
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [priceRange, setPriceRange] = useState("All");
-
-  const searchRef = useRef(null);
+  const [price, setPrice] = useState("All");
 
   useEffect(() => {
-    searchRef.current?.focus();
-  }, []);
+    let result = products;
 
-  const filteredProducts = productsData.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+    if (search !== "") {
+      result = result.filter((product) =>
+        product.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
 
-    const matchesCategory =
-      category === "All" || product.category === category;
+    if (category !== "All") {
+      result = result.filter((product) => product.category === category);
+    }
 
-    const matchesPrice =
-      priceRange === "All" ||
-      (priceRange === "0-50" && product.price <= 50) ||
-      (priceRange === "51-100" &&
-        product.price > 50 &&
-        product.price <= 100) ||
-      (priceRange === "101-300" &&
-        product.price > 100 &&
-        product.price <= 300);
+    if (price === "low") {
+      result = result.filter((product) => product.price < 5000);
+    } else if (price === "medium") {
+      result = result.filter(
+        (product) => product.price >= 5000 && product.price <= 60000
+      );
+    } else if (price === "high") {
+      result = result.filter((product) => product.price > 60000);
+    }
 
-    return matchesSearch && matchesCategory && matchesPrice;
-  });
-
-  const clearFilters = () => {
-    setSearch("");
-    setCategory("All");
-    setPriceRange("All");
-    searchRef.current?.focus();
-  };
+    setFilteredProducts(result);
+  }, [search, category, price, products]);
 
   return (
     <div className="app">
-      <header className="header">
-        <h1>
-          Discover <span>Amazing Products</span>
-        </h1>
-        <p>Real-time search and filter using ReactJS</p>
-      </header>
+      <h1>Search & Filter Products</h1>
+      <p className="subtitle">Real-time product search using ReactJS</p>
 
-      <main className="layout">
-        <Sidebar
-          search={search}
-          setSearch={setSearch}
-          category={category}
-          setCategory={setCategory}
-          priceRange={priceRange}
-          setPriceRange={setPriceRange}
-          searchRef={searchRef}
-          clearFilters={clearFilters}
-        />
+      <SearchFilter
+        search={search}
+        setSearch={setSearch}
+        category={category}
+        setCategory={setCategory}
+        price={price}
+        setPrice={setPrice}
+      />
 
-        <section className="content">
-          <div className="result-bar">
-            Showing {filteredProducts.length} of {productsData.length} products
-          </div>
-
-          <ProductList products={filteredProducts} />
-        </section>
-      </main>
+      <ProductList products={filteredProducts} />
     </div>
   );
 }
